@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: order_summary
+    description: "Analysis-ready mart joining fact_order_line with all dimensions"
+    columns:
+      - name: row_id
+        description: "Primary key from source fact table"
+        tests:
+          - unique
+          - not_null
+
+      - name: order_id
+        tests:
+          - not_null
+
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: "source('raw', 'dim_customer')"
+                field: customer_id
+
+      - name: product_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: "source('raw', 'dim_product')"
+                field: product_id
+
+      - name: sales
+        tests:
+          - not_null

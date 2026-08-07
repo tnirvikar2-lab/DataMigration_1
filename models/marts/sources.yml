@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: public
+    tables:
+      - name: fact_order_line
+      - name: dim_customer
+      - name: dim_location
+      - name: dim_product
+      - name: dim_date
